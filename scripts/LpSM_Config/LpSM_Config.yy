@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"LpSM_Config",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"LpSM_Config",
+  "parent":{
+    "name":"LpSM",
+    "path":"folders/Extensions/LpSM.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
