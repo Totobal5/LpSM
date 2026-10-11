@@ -1,10 +1,10 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"LpSM_Licence",
   "name":"LpSM_Licence",
   "parent":{
-    "name":"LpSM",
-    "path":"folders/Extensions/LpSM.yy",
+    "name":"gm-lpsm",
+    "path":"gm-lpsm.yyp",
   },
   "resourceType":"GMNotes",
   "resourceVersion":"2.0",

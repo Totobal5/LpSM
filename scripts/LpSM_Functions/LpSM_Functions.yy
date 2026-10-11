@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"LpSM_Functions",
   "parent":{
-    "name":"LpSM",
-    "path":"folders/Extensions/LpSM.yy",
+    "name":"gm-lpsm",
+    "path":"gm-lpsm.yyp",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

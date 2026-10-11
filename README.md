@@ -1,5 +1,7 @@
 # LpSM
 
+[![Made with GameMaker Studio 2](https://img.shields.io/badge/Made%20with-GameMaker_Studio_2-000000.svg?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAMAAAAolt3jAAAAZlBMVEX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2BrG8stAAAAIXRSTlMABg0OFBkfcn1%2Bf4CBgoOFhoeIiouWmNDa5ebp8PX2%2B%2F6o6Vq%2BAAAAY0lEQVR42k2OWQ6AIAwFn%2BIOioobrnD%2FS4o0EeanmQxNAdErRFTWtsFq6%2BiiZozz0CSnTjYBwo0RkF8DWDLf51Ni9K%2FYdq0Fy3KAfzk97M7goK1F%2F4rGH9Kk1OlboQtEDIrmC%2BU3CVxTr%2FRMAAAAAElFTkSuQmCC)](https://www.yoyogames.com/gamemaker)
+
 A lightweight Finite-State Machine (FSM) library for GameMaker, designed for game state management.
 
 ## Features
@@ -93,9 +95,9 @@ var data = fsm.GetLastTransitionData();
 var score = data.score;
 
 // Queued transitions (LpSMEx)
-fsm.QueueChange("next-level", {level_num: 2});
+fsm.QueueState("next-level", {level_num: 2});
 // Later in Step event:
-fsm.ProcessQueue();
+fsm.QueueProcess();
 ```
 
 ## API Reference
@@ -133,17 +135,21 @@ Inherits all LpSM methods plus:
 | `SetHistoryLimit(limit)` | Configure history size |
 | `PushState(state, data=undefined)` | Push overlay state (no callbacks) |
 | `PopState()` | Restore previous state from stack |
-| `QueueChange(state, data=undefined)` | Buffer a transition |
-| `ProcessQueue()` | Execute queued transitions |
+| `QueueState(state, data=undefined)` | Buffer a transition |
+| `QueueProcess(force=false)` | Execute queued transition |
+| `QueueHas()` | Check whether there is a queued transition |
+| `QueueGet()` | Get queued state name without processing |
+| `QueueClear()` | Clear queued transition |
 
 ## Configuration
 
 Edit `scripts/LpSM_Config/LpSM_Config.gml` to customize:
 
 ```gml
-#macro __LPSM_TRACE_ALERT   false    // Enable trace messages
-#macro __LPSM_TRACE_ERROR   false    // Enable error messages
+#macro __LPSM_DEBUG_ALERT   false    // Enable trace messages
+#macro __LPSM_DEBUG_ERROR   false    // Enable error messages
 #macro __LPSM_DEFAULT_STATE "Not-Started"  // Initial state name
+#macro __LPSM_HISTORY_LENGTH 50      // Use infinity for unlimited history
 ```
 
 ## Convention Guide
@@ -227,7 +233,7 @@ if ai_fsm.GetStateAge() > 60 && enemy_sees_player {
 - Minimal memory footprint - only stores state names and callbacks
 - O(1) state lookup via internal struct map
 - No automatic updates - manually call `UpdateStateAge()` for precise control
-- History limited to 50 states by default (configurable)
+- History limited to 50 states by default (configurable, supports `infinity`)
 
 ## License
 

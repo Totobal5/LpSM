@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v2",
+  "%Name":"LpSM_Readme",
+  "name":"LpSM_Readme",
+  "parent":{
+    "name":"gm-lpsm",
+    "path":"gm-lpsm.yyp",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}
